@@ -347,15 +347,15 @@ h1 span { color: #bc402b; }
   .feature-grid { grid-template-columns: 1fr; padding-block: 9px; }
   .feature, .feature:nth-child(3n + 1), .feature:nth-child(3n), .feature:nth-child(n + 4) {
     display: grid;
-    grid-template-columns: 40px 1fr;
+    grid-template-columns: 40px minmax(0, 1fr);
     column-gap: 13px;
     padding: 20px 0;
     border: 0;
   }
   .feature + .feature { border-top: 1px solid var(--rule); }
-  .feature img, .feature-icon { grid-row: span 2; }
-  .feature h2 { margin: 0 0 4px; }
-  .feature p { max-width: none; }
+  .feature img, .feature-icon { grid-area: 1 / 1 / span 2; }
+  .feature h2 { grid-area: 1 / 2; margin: 0 0 4px; }
+  .feature p { grid-area: 2 / 2; max-width: none; }
   .section-grid, .content-section { padding-block: 48px; }
   .section-grid, .example-row { gap: 24px; }
   .example-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
