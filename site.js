@@ -16,12 +16,12 @@ function selectTab(selectedTab) {
   }
 }
 
-tabList.hidden = false;
+if (tabList) tabList.hidden = false;
 for (const tab of tabs) {
   tab.addEventListener('click', () => selectTab(tab));
 }
 
-tabList.addEventListener('keydown', (event) => {
+tabList?.addEventListener('keydown', (event) => {
   const index = tabs.indexOf(event.target);
   if (index === -1) return;
 

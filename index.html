@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f8f6f0">
   <title>Paper — The Paper programming language</title>
   <link rel="icon" type="image/png" href="assets/paper.png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#learn">Learn</a>
-        <a href="#examples">Examples</a>
+        <a href="examples.html">Examples</a>
         <a href="https://github.com/Paperclip-lang/paper-compiler#readme">Docs</a>
         <a href="https://clip.paperlang.org/">Packages</a>
       </nav>
@@ -171,99 +171,6 @@
           </div>
           <p>Put the extracted <code>bin</code> directory on PATH, then run <code>paper run hello.paper</code>. On Linux, standalone HTTP builds also need OpenSSL development files and <code>pkg-config</code>.</p>
           <a class="text-link" href="https://github.com/Paperclip-lang/paper-compiler#install-from-a-release">Installation guide <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-    </section>
-
-    <section class="examples" id="examples" aria-labelledby="examples-title">
-      <div class="content-section wrap">
-        <div class="section-intro">
-          <h2 id="examples-title">Examples</h2>
-          <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.5.0.</p>
-        </div>
-
-        <article class="example-row">
-          <div class="example-details">
-            <h3>Serve an HTTP response</h3>
-            <p>Use <code>std:net</code> and <code>std:http</code> to listen on localhost, reply to one request, and exit.</p>
-            <pre class="example-command"><code>paper run server.paper</code></pre>
-            <p>From a second terminal, send a request. The response body is <samp>Hello from Paper!</samp></p>
-            <pre class="example-command"><code>curl http://127.0.0.1:40421/</code></pre>
-          </div>
-          <div class="demo example-code">
-            <div class="demo-header">
-              <span class="demo-label">server.paper</span>
-              <button type="button" class="copy demo-copy" data-copy="server-source" aria-label="Copy server.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
-            </div>
-            <pre tabindex="0" aria-label="HTTP server source code"><code id="server-source"><span class="keyword">import</span> { net } <span class="keyword">from</span> <span class="string">"std:net"</span>;
-<span class="keyword">import</span> { http } <span class="keyword">from</span> <span class="string">"std:http"</span>;
-
-<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
-    <span class="keyword">const</span> listener = net.listen(<span class="string">"127.0.0.1"</span>, <span class="number">40421</span>);
-    <span class="function">print</span>(<span class="string">"Listening on http://127.0.0.1:40421"</span>);
-    <span class="keyword">const</span> client = net.accept(listener);
-    <span class="keyword">const</span> request = http.readRequest(client);
-    <span class="keyword">if</span> (request.error.length &gt; <span class="number">0</span>) {
-        http.respond(client, <span class="number">400</span>, <span class="string">"Bad request"</span>);
-        <span class="keyword">return</span>;
-    }
-    http.respond(client, <span class="number">200</span>, <span class="string">"Hello from Paper!"</span>,
-        [<span class="string">"Content-Type: text/plain; charset=utf-8"</span>]);
-}
-</code></pre>
-          </div>
-        </article>
-
-        <article class="example-row">
-          <div class="example-details">
-            <h3>Fetch a URL</h3>
-            <p>Install <a class="text-link" href="https://clip.paperlang.org/package/%40network%2Ffetch"><code>@network/fetch</code></a> with Paperclip in the directory containing <code>fetch.paper</code>. The program makes an HTTPS GET request and prints the status or a transport error.</p>
-            <pre class="example-command"><code>paperclip add @network/fetch
-paper run fetch.paper</code></pre>
-          </div>
-          <div class="demo example-code">
-            <div class="demo-header">
-              <span class="demo-label">fetch.paper</span>
-              <button type="button" class="copy demo-copy" data-copy="fetch-source" aria-label="Copy fetch.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
-            </div>
-            <pre tabindex="0" aria-label="HTTP fetch source code"><code id="fetch-source"><span class="keyword">import</span> { fetch } <span class="keyword">from</span> <span class="string">"@network/fetch"</span>;
-
-<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
-    <span class="keyword">const</span> response = fetch(<span class="string">"https://example.org/"</span>);
-    <span class="keyword">if</span> (response.error.length &gt; <span class="number">0</span>) {
-        <span class="function">print</span>(response.error);
-        <span class="keyword">return</span>;
-    }
-    <span class="function">print</span>(<span class="string">&#96;HTTP &#36;{response.status}&#96;</span>);
-}
-</code></pre>
-          </div>
-        </article>
-
-        <article class="example-row">
-          <div class="example-details">
-            <h3>Write a JSON report</h3>
-            <p>Build a typed JSON value with an object literal, then interpolate the encoded result into a string.</p>
-            <pre class="example-command"><code>paper run report.paper</code></pre>
-          </div>
-          <div class="demo example-code">
-            <div class="demo-header">
-              <span class="demo-label">report.paper</span>
-              <button type="button" class="copy demo-copy" data-copy="report-source" aria-label="Copy report.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
-            </div>
-            <pre tabindex="0" aria-label="JSON report source code"><code id="report-source"><span class="keyword">import</span> { JSON, JsonValue } <span class="keyword">from</span> <span class="string">"std:json"</span>;
-
-<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
-    <span class="keyword">const</span> report: <span class="type">JsonValue</span> = {
-        task: <span class="string">"compile"</span>,
-        files: <span class="number">3</span>,
-        ok: <span class="keyword">true</span>
-    };
-    <span class="keyword">const</span> encoded = JSON.stringify(report);
-    <span class="function">print</span>(<span class="string">&#96;Build report: &#36;{encoded}&#96;</span>);
-}
-</code></pre>
-          </div>
         </article>
       </div>
     </section>
