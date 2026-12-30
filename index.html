@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Paper is a native systems programming language with ownership, memory domains, and inferred effects.">
+  <meta name="description" content="Paper is a native systems programming language with TypeScript-inspired syntax, ownership, memory domains, and inferred effects.">
   <meta name="theme-color" content="#f8f6f0">
   <title>Paper — The Paper programming language</title>
   <link rel="icon" type="image/png" href="assets/paper.png">
@@ -20,10 +20,11 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#learn">Learn</a>
-        <a href="https://github.com/nedobylskiy/paper-compiler#readme">Docs</a>
+        <a href="#examples">Examples</a>
+        <a href="https://github.com/Paperclip-lang/paper-compiler#readme">Docs</a>
         <a href="https://clip.paperlang.org/">Packages</a>
       </nav>
-      <a class="header-source" href="https://github.com/nedobylskiy/paper-compiler">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="header-source" href="https://github.com/Paperclip-lang/paper-compiler">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -31,16 +32,16 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="release" href="https://github.com/nedobylskiy/paper-compiler/releases/tag/v0.1.0">
+          <a class="release" href="https://github.com/Paperclip-lang/paper-compiler/releases/tag/v0.5.0">
             <span class="release-dot"></span>
-            <span>v0.1.0</span>
+            <span>v0.5.0</span>
             <span class="release-divider"></span>
             <span>Release notes</span>
             <span aria-hidden="true">↗</span>
           </a>
           <h1 id="hero-title">Paper<span aria-hidden="true">.</span></h1>
           <p class="tagline">A native language for<br class="desktop-break"> systems programming.</p>
-          <p>Write statically typed programs with familiar syntax, explicit control over memory, and predictable cleanup.</p>
+          <p>Write statically typed programs with TypeScript-inspired syntax, explicit control over memory, and predictable cleanup.</p>
           <div class="actions">
             <a class="button button-primary" href="#learn">Get started <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="#download">Download <span aria-hidden="true">↓</span></a>
@@ -114,34 +115,156 @@
         <article class="feature">
           <img src="assets/memory.png" alt="" width="40" height="40">
           <h2>Control where data lives</h2>
-          <p>Ownership and borrowing govern lifetimes. Memory domains let you choose where allocations go.</p>
+          <p>Ownership and inferred borrowing govern lifetimes. Memory domains let you choose where allocations go, and owned values are cleaned up deterministically.</p>
         </article>
         <article class="feature">
           <img src="assets/effects.png" alt="" width="40" height="40">
           <h2>Inferred effects</h2>
           <p>The compiler tracks effects across calls and checks that functions marked <code>pure</code> have none.</p>
         </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">{ }</span>
+          <h2>TypeScript-inspired syntax</h2>
+          <p>Use familiar imports, classes, arrow functions, and template literals with a static type system that includes types like <code>i32</code> and <code>f64</code>.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">⇄</span>
+          <h2>Async and threads</h2>
+          <p>Coordinate async tasks with typed channels or run work in parallel on OS threads with mutexes and atomics.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">std</span>
+          <h2>Standard library</h2>
+          <p>Work with files, processes, JSON, TCP sockets, and HTTP using built-in <code>std:</code> modules.</p>
+        </article>
       </div>
     </section>
 
-    <section class="section-grid wrap" id="learn" aria-labelledby="learn-title">
+    <section class="content-section wrap" id="learn" aria-labelledby="learn-title">
       <div class="section-intro">
         <h2 id="learn-title">Get started</h2>
-        <p>Download and extract the compiler for your platform. You’ll need Node.js 20+ and Clang 17+ on Linux or LLVM-MinGW on Windows.</p>
-        <div class="platforms" id="download" aria-label="Compiler downloads">
-          <a class="button button-secondary" href="https://github.com/nedobylskiy/paper-compiler/releases/download/v0.1.0/paper-windows-x64.zip">Windows x64 <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="https://github.com/nedobylskiy/paper-compiler/releases/download/v0.1.0/paper-linux-x64.tar.gz">Linux x64 <span aria-hidden="true">↓</span></a>
-        </div>
-        <a class="text-link" href="https://github.com/nedobylskiy/paper-compiler#install-from-a-release">Installation guide <span aria-hidden="true">↗</span></a>
+        <p>Choose an installation method for Windows or Linux x64. The native CLI runs without Node.js.</p>
+        <a class="text-link" href="https://github.com/Paperclip-lang/paper-compiler/blob/main/specs/SPECIFICATION.md">Language specification <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="command-card">
-        <p>Save the hello example as <code>hello.paper</code> in the extracted folder, then run this command.</p>
-        <div class="command">
-          <span class="prompt" aria-hidden="true">$</span>
-          <code id="run-command">node bin/paper.mjs run hello.paper</code>
-          <button type="button" class="copy" data-copy="run-command" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+      <div class="install-grid">
+        <article class="command-card">
+          <h3>Install with Paperclip</h3>
+          <p><a class="text-link" href="https://github.com/Paperclip-lang/paperclip/releases/latest">Get Paperclip</a> and put it on your PATH. It installs Paper with the complete native toolchain, including Clang and OpenSSL.</p>
+          <div class="command">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="install-command">paperclip install -g paper</code>
+            <button type="button" class="copy" data-copy="install-command" aria-label="Copy install command" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+          <p>Add the global commands directory printed by Paperclip to your PATH. Save the hello example as <code>hello.paper</code> and run it.</p>
+          <div class="command">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="run-command">paper run hello.paper</code>
+            <button type="button" class="copy" data-copy="run-command" aria-label="Copy hello command" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+        </article>
+        <article class="command-card" id="download">
+          <h3>Download the standalone compiler</h3>
+          <p>Extract the archive and make Clang available on PATH. Use Clang 17+ on Linux or LLVM-MinGW on Windows.</p>
+          <div class="platforms" aria-label="Compiler downloads">
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.5.0/paper-windows-x64.zip">Windows x64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.5.0/paper-linux-x64.tar.gz">Linux x64 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p>Put the extracted <code>bin</code> directory on PATH, then run <code>paper run hello.paper</code>. On Linux, standalone HTTP builds also need OpenSSL development files and <code>pkg-config</code>.</p>
+          <a class="text-link" href="https://github.com/Paperclip-lang/paper-compiler#install-from-a-release">Installation guide <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="examples" id="examples" aria-labelledby="examples-title">
+      <div class="content-section wrap">
+        <div class="section-intro">
+          <h2 id="examples-title">Examples</h2>
+          <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.5.0.</p>
         </div>
-        <a class="text-link" href="https://github.com/nedobylskiy/paper-compiler/blob/main/specs/SPECIFICATION.md">Language specification <span aria-hidden="true">↗</span></a>
+
+        <article class="example-row">
+          <div class="example-details">
+            <h3>Serve an HTTP response</h3>
+            <p>Use <code>std:net</code> and <code>std:http</code> to listen on localhost, reply to one request, and exit.</p>
+            <pre class="example-command"><code>paper run server.paper</code></pre>
+            <p>From a second terminal, send a request. The response body is <samp>Hello from Paper!</samp></p>
+            <pre class="example-command"><code>curl http://127.0.0.1:40421/</code></pre>
+          </div>
+          <div class="demo example-code">
+            <div class="demo-header">
+              <span class="demo-label">server.paper</span>
+              <button type="button" class="copy demo-copy" data-copy="server-source" aria-label="Copy server.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+            </div>
+            <pre tabindex="0" aria-label="HTTP server source code"><code id="server-source"><span class="keyword">import</span> { net } <span class="keyword">from</span> <span class="string">"std:net"</span>;
+<span class="keyword">import</span> { http } <span class="keyword">from</span> <span class="string">"std:http"</span>;
+
+<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">const</span> listener = net.listen(<span class="string">"127.0.0.1"</span>, <span class="number">40421</span>);
+    <span class="function">print</span>(<span class="string">"Listening on http://127.0.0.1:40421"</span>);
+    <span class="keyword">const</span> client = net.accept(listener);
+    <span class="keyword">const</span> request = http.readRequest(client);
+    <span class="keyword">if</span> (request.error.length &gt; <span class="number">0</span>) {
+        http.respond(client, <span class="number">400</span>, <span class="string">"Bad request"</span>);
+        <span class="keyword">return</span>;
+    }
+    http.respond(client, <span class="number">200</span>, <span class="string">"Hello from Paper!"</span>,
+        [<span class="string">"Content-Type: text/plain; charset=utf-8"</span>]);
+}
+</code></pre>
+          </div>
+        </article>
+
+        <article class="example-row">
+          <div class="example-details">
+            <h3>Fetch a URL</h3>
+            <p>Install <a class="text-link" href="https://clip.paperlang.org/package/%40network%2Ffetch"><code>@network/fetch</code></a> with Paperclip in the directory containing <code>fetch.paper</code>. The program makes an HTTPS GET request and prints the status or a transport error.</p>
+            <pre class="example-command"><code>paperclip add @network/fetch
+paper run fetch.paper</code></pre>
+          </div>
+          <div class="demo example-code">
+            <div class="demo-header">
+              <span class="demo-label">fetch.paper</span>
+              <button type="button" class="copy demo-copy" data-copy="fetch-source" aria-label="Copy fetch.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+            </div>
+            <pre tabindex="0" aria-label="HTTP fetch source code"><code id="fetch-source"><span class="keyword">import</span> { fetch } <span class="keyword">from</span> <span class="string">"@network/fetch"</span>;
+
+<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">const</span> response = fetch(<span class="string">"https://example.org/"</span>);
+    <span class="keyword">if</span> (response.error.length &gt; <span class="number">0</span>) {
+        <span class="function">print</span>(response.error);
+        <span class="keyword">return</span>;
+    }
+    <span class="function">print</span>(<span class="string">&#96;HTTP &#36;{response.status}&#96;</span>);
+}
+</code></pre>
+          </div>
+        </article>
+
+        <article class="example-row">
+          <div class="example-details">
+            <h3>Write a JSON report</h3>
+            <p>Build a typed JSON value with an object literal, then interpolate the encoded result into a string.</p>
+            <pre class="example-command"><code>paper run report.paper</code></pre>
+          </div>
+          <div class="demo example-code">
+            <div class="demo-header">
+              <span class="demo-label">report.paper</span>
+              <button type="button" class="copy demo-copy" data-copy="report-source" aria-label="Copy report.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+            </div>
+            <pre tabindex="0" aria-label="JSON report source code"><code id="report-source"><span class="keyword">import</span> { JSON, JsonValue } <span class="keyword">from</span> <span class="string">"std:json"</span>;
+
+<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">const</span> report: <span class="type">JsonValue</span> = {
+        task: <span class="string">"compile"</span>,
+        files: <span class="number">3</span>,
+        ok: <span class="keyword">true</span>
+    };
+    <span class="keyword">const</span> encoded = JSON.stringify(report);
+    <span class="function">print</span>(<span class="string">&#96;Build report: &#36;{encoded}&#96;</span>);
+}
+</code></pre>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -169,8 +292,8 @@
     <div class="wrap footer-inner">
       <a class="brand" href="#top"><img src="assets/paper.png" alt="" width="28" height="28"><span>Paper</span></a>
       <nav aria-label="Footer navigation">
-        <a href="https://github.com/nedobylskiy/paper-compiler">Source</a>
-        <a href="https://github.com/nedobylskiy/paper-compiler/releases">Releases</a>
+        <a href="https://github.com/Paperclip-lang/paper-compiler">Source</a>
+        <a href="https://github.com/Paperclip-lang/paper-compiler/releases">Releases</a>
         <a href="#paperclip">Paperclip</a>
         <a href="LICENSE">License</a>
       </nav>
