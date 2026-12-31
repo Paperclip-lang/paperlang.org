@@ -32,9 +32,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="release" href="https://github.com/Paperclip-lang/paper-compiler/releases/tag/v0.5.0">
+          <a class="release" href="https://github.com/Paperclip-lang/paper-compiler/releases/tag/v0.8.0">
             <span class="release-dot"></span>
-            <span>v0.5.0</span>
+            <span>v0.8.0</span>
             <span class="release-divider"></span>
             <span>Release notes</span>
             <span aria-hidden="true">↗</span>
@@ -119,8 +119,8 @@
         </article>
         <article class="feature">
           <img src="assets/effects.png" alt="" width="40" height="40">
-          <h2>Inferred effects</h2>
-          <p>The compiler tracks effects across calls and checks that functions marked <code>pure</code> have none.</p>
+          <h2>Effects and exceptions</h2>
+          <p>The compiler infers effects, verifies <code>pure</code> functions, and requires synchronous exceptions to be caught or declared with <code>throws</code>.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true">{ }</span>
@@ -135,7 +135,7 @@
         <article class="feature">
           <span class="feature-icon" aria-hidden="true">std</span>
           <h2>Standard library</h2>
-          <p>Work with files, processes, JSON, TCP sockets, and HTTP using built-in <code>std:</code> modules.</p>
+          <p>Use built-in modules for JSON, processes, TCP, HTTP, and asynchronous file reads.</p>
         </article>
       </div>
     </section>
@@ -143,19 +143,25 @@
     <section class="content-section wrap" id="learn" aria-labelledby="learn-title">
       <div class="section-intro">
         <h2 id="learn-title">Get started</h2>
-        <p>Choose an installation method for Windows or Linux x64. The native CLI runs without Node.js.</p>
+        <p>Paper runs on Windows x64, Linux x64 and ARM64, and macOS 11+ on Intel and Apple Silicon. The native CLI runs without Node.js.</p>
         <a class="text-link" href="https://github.com/Paperclip-lang/paper-compiler/blob/main/specs/SPECIFICATION.md">Language specification <span aria-hidden="true">↗</span></a>
       </div>
       <div class="install-grid">
         <article class="command-card">
           <h3>Install with Paperclip</h3>
-          <p><a class="text-link" href="https://github.com/Paperclip-lang/paperclip/releases/latest">Get Paperclip</a> and put it on your PATH. It installs Paper with the complete native toolchain, including Clang and OpenSSL.</p>
+          <p>On Windows x64 or Linux x64, <a class="text-link" href="https://github.com/Paperclip-lang/paperclip/releases/latest">get the Paperclip bootstrap CLI</a> and put it on your PATH. Paper 0.8.0 needs Paperclip 0.3.1 or later.</p>
+          <div class="command">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="upgrade-paperclip-command">paperclip install -g paperclip</code>
+            <button type="button" class="copy" data-copy="upgrade-paperclip-command" aria-label="Copy Paperclip update command" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+          <p>Add the global commands directory printed by Paperclip to the front of your PATH. Then install Paper and its matching toolchain with Clang and OpenSSL.</p>
           <div class="command">
             <span class="prompt" aria-hidden="true">$</span>
             <code id="install-command">paperclip install -g paper</code>
             <button type="button" class="copy" data-copy="install-command" aria-label="Copy install command" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
           </div>
-          <p>Add the global commands directory printed by Paperclip to your PATH. Save the hello example as <code>hello.paper</code> and run it.</p>
+          <p>Save the hello example as <code>hello.paper</code> and run it.</p>
           <div class="command">
             <span class="prompt" aria-hidden="true">$</span>
             <code id="run-command">paper run hello.paper</code>
@@ -164,12 +170,15 @@
         </article>
         <article class="command-card" id="download">
           <h3>Download the standalone compiler</h3>
-          <p>Extract the archive and make Clang available on PATH. Use Clang 17+ on Linux or LLVM-MinGW on Windows.</p>
+          <p>Extract the archive for your platform. Use Clang 17+ on Linux, LLVM-MinGW on Windows, or Xcode Command Line Tools on macOS.</p>
           <div class="platforms" aria-label="Compiler downloads">
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.5.0/paper-windows-x64.zip">Windows x64 <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.5.0/paper-linux-x64.tar.gz">Linux x64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-windows-x64.zip">Windows x64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-linux-x64.tar.gz">Linux x64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-linux-arm64.tar.gz">Linux ARM64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-macos-arm64.tar.gz">macOS Apple Silicon <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-macos-x64.tar.gz">macOS Intel <span aria-hidden="true">↓</span></a>
           </div>
-          <p>Put the extracted <code>bin</code> directory on PATH, then run <code>paper run hello.paper</code>. On Linux, standalone HTTP builds also need OpenSSL development files and <code>pkg-config</code>.</p>
+          <p>Put the extracted <code>bin</code> directory on PATH, then run <code>paper run hello.paper</code>. For standalone <code>std:http</code> builds, install the OpenSSL development files and <code>pkg-config</code> on Linux, or set <code>PAPER_OPENSSL_ROOT</code> to your OpenSSL installation on macOS.</p>
           <a class="text-link" href="https://github.com/Paperclip-lang/paper-compiler#install-from-a-release">Installation guide <span aria-hidden="true">↗</span></a>
         </article>
       </div>

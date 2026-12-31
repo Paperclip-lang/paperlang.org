@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Runnable Paper examples for a local HTTP server, an HTTPS fetch, and JSON serialization.">
+  <meta name="description" content="Runnable Paper examples for checked exceptions, a local HTTP server, an HTTPS fetch, and JSON serialization.">
   <meta name="theme-color" content="#f8f6f0">
   <title>Examples — Paper</title>
   <link rel="icon" type="image/png" href="assets/paper.png">
@@ -32,7 +32,7 @@
     <div class="content-section wrap">
       <div class="section-intro">
         <h1 id="examples-title">Examples</h1>
-        <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.5.0.</p>
+        <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.8.0.</p>
       </div>
 
       <article class="example-row">
@@ -114,6 +114,35 @@ paper run fetch.paper</code></pre>
     };
     <span class="keyword">const</span> encoded = JSON.stringify(report);
     <span class="function">print</span>(<span class="string">&#96;Build report: &#36;{encoded}&#96;</span>);
+}
+</code></pre>
+        </div>
+      </article>
+
+      <article class="example-row">
+        <div class="example-details">
+          <h2>Handle a checked exception</h2>
+          <p>Declare a synchronous error with <code>throws</code> and handle it with a typed <code>catch</code>. This program prints the validation error and exits normally.</p>
+          <pre class="example-command"><code>paper run exceptions.paper</code></pre>
+        </div>
+        <div class="demo example-code">
+          <div class="demo-header">
+            <span class="demo-label">exceptions.paper</span>
+            <button type="button" class="copy demo-copy" data-copy="exceptions-source" aria-label="Copy exceptions.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Checked exceptions source code"><code id="exceptions-source"><span class="keyword">function</span> <span class="function">validatePort</span>(port: <span class="type">i32</span>): <span class="type">i32</span> <span class="keyword">throws</span> <span class="type">Exception</span> {
+    <span class="keyword">if</span> (port &lt; <span class="number">1</span> || port &gt; <span class="number">65535</span>) {
+        <span class="keyword">throw new</span> <span class="type">Exception</span>(<span class="string">"Port must be between 1 and 65535"</span>);
+    }
+    <span class="keyword">return</span> port;
+}
+
+<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">try</span> {
+        <span class="function">print</span>(<span class="function">validatePort</span>(<span class="number">70000</span>));
+    } <span class="keyword">catch</span> (error: <span class="type">Exception</span>) {
+        <span class="function">print</span>(error.message);
+    }
 }
 </code></pre>
         </div>
