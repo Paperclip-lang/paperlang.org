@@ -32,9 +32,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="intro">
-          <a class="release" href="https://github.com/Paperclip-lang/paper-compiler/releases/tag/v0.8.0">
+          <a class="release" href="https://github.com/Paperclip-lang/paper-compiler/releases/tag/v0.10.0">
             <span class="release-dot"></span>
-            <span>v0.8.0</span>
+            <span>v0.10.0</span>
             <span class="release-divider"></span>
             <span>Release notes</span>
             <span aria-hidden="true">↗</span>
@@ -120,17 +120,17 @@
         <article class="feature">
           <img src="assets/effects.png" alt="" width="40" height="40">
           <h2>Effects and exceptions</h2>
-          <p>The compiler infers effects, verifies <code>pure</code> functions, and requires synchronous exceptions to be caught or declared with <code>throws</code>.</p>
+          <p>The compiler infers effects, verifies <code>pure</code> functions, and checks that exceptions are caught or declared with <code>throws</code>.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true">{ }</span>
           <h2>TypeScript-inspired syntax</h2>
-          <p>Use familiar imports, classes, arrow functions, and template literals with a static type system that includes types like <code>i32</code> and <code>f64</code>.</p>
+          <p>Use familiar imports, arrow functions, and template literals. Named functions and classes support generics with type inference and <code>extends</code> bounds.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true">⇄</span>
           <h2>Async and threads</h2>
-          <p>Coordinate async tasks with typed channels or run work in parallel on OS threads with mutexes and atomics.</p>
+          <p>Collect async results in input order with <code>Promise.all</code>, coordinate tasks with typed channels, or run work in parallel on OS threads.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true">std</span>
@@ -149,7 +149,7 @@
       <div class="install-grid">
         <article class="command-card">
           <h3>Install with Paperclip</h3>
-          <p>On Windows x64 or Linux x64, <a class="text-link" href="https://github.com/Paperclip-lang/paperclip/releases/latest">get the Paperclip bootstrap CLI</a> and put it on your PATH. Paper 0.8.0 needs Paperclip 0.3.1 or later.</p>
+          <p>On Windows x64 or Linux x64, <a class="text-link" href="https://github.com/Paperclip-lang/paperclip/releases/latest">get the Paperclip bootstrap CLI</a> and put it on your PATH. Run the command below to install <a class="text-link" href="https://clip.paperlang.org/package/paperclip?version=0.3.3">Paperclip 0.3.3</a> from the registry.</p>
           <div class="command">
             <span class="prompt" aria-hidden="true">$</span>
             <code id="upgrade-paperclip-command">paperclip install -g paperclip</code>
@@ -172,11 +172,11 @@
           <h3>Download the standalone compiler</h3>
           <p>Extract the archive for your platform. Use Clang 17+ on Linux, LLVM-MinGW on Windows, or Xcode Command Line Tools on macOS.</p>
           <div class="platforms" aria-label="Compiler downloads">
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-windows-x64.zip">Windows x64 <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-linux-x64.tar.gz">Linux x64 <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-linux-arm64.tar.gz">Linux ARM64 <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-macos-arm64.tar.gz">macOS Apple Silicon <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.8.0/paper-macos-x64.tar.gz">macOS Intel <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.10.0/paper-windows-x64.zip">Windows x64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.10.0/paper-linux-x64.tar.gz">Linux x64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.10.0/paper-linux-arm64.tar.gz">Linux ARM64 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.10.0/paper-macos-arm64.tar.gz">macOS Apple Silicon <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Paperclip-lang/paper-compiler/releases/download/v0.10.0/paper-macos-x64.tar.gz">macOS Intel <span aria-hidden="true">↓</span></a>
           </div>
           <p>Put the extracted <code>bin</code> directory on PATH, then run <code>paper run hello.paper</code>. For standalone <code>std:http</code> builds, install the OpenSSL development files and <code>pkg-config</code> on Linux, or set <code>PAPER_OPENSSL_ROOT</code> to your OpenSSL installation on macOS.</p>
           <a class="text-link" href="https://github.com/Paperclip-lang/paper-compiler#install-from-a-release">Installation guide <span aria-hidden="true">↗</span></a>

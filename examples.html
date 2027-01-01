@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Runnable Paper examples for checked exceptions, a local HTTP server, an HTTPS fetch, and JSON serialization.">
+  <meta name="description" content="Runnable Paper examples for generics, Promise.all, checked exceptions, HTTP, and JSON.">
   <meta name="theme-color" content="#f8f6f0">
   <title>Examples — Paper</title>
   <link rel="icon" type="image/png" href="assets/paper.png">
@@ -32,8 +32,65 @@
     <div class="content-section wrap">
       <div class="section-intro">
         <h1 id="examples-title">Examples</h1>
-        <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.8.0.</p>
+        <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.10.0.</p>
       </div>
+
+      <article class="example-row">
+        <div class="example-details">
+          <h2>Reuse code with generics</h2>
+          <p>Define a pair with a type parameter and use the same function for integers and strings. This program prints <samp>42</samp> and <samp>Paper</samp> on separate lines.</p>
+          <pre class="example-command"><code>paper run generics.paper</code></pre>
+        </div>
+        <div class="demo example-code">
+          <div class="demo-header">
+            <span class="demo-label">generics.paper</span>
+            <button type="button" class="copy demo-copy" data-copy="generics-source" aria-label="Copy generics.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Generics source code"><code id="generics-source"><span class="keyword">class</span> <span class="type">Pair</span>&lt;T&gt; {
+    first: T;
+    second: T;
+}
+
+<span class="keyword">function</span> <span class="function">firstOf</span>&lt;T&gt;(pair: <span class="type">Pair</span>&lt;T&gt;): T {
+    <span class="keyword">return copy</span> pair.first;
+}
+
+<span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">const</span> counts = <span class="keyword">new</span> <span class="type">Pair</span>&lt;<span class="type">i32</span>&gt;(<span class="number">42</span>, <span class="number">7</span>);
+    <span class="keyword">const</span> names = <span class="keyword">new</span> <span class="type">Pair</span>(<span class="string">"Paper"</span>, <span class="string">"Clip"</span>);
+    <span class="function">print</span>(<span class="function">firstOf</span>(counts));
+    <span class="function">print</span>(<span class="function">firstOf</span>(names));
+}
+</code></pre>
+        </div>
+      </article>
+
+      <article class="example-row">
+        <div class="example-details">
+          <h2>Await a group of tasks</h2>
+          <p>Use <code>move</code> to hand both promises to <code>Promise.all</code>. The first task yields, but the results still come back in input order: <samp>42</samp> then <samp>14</samp>.</p>
+          <pre class="example-command"><code>paper run promise-all.paper</code></pre>
+        </div>
+        <div class="demo example-code">
+          <div class="demo-header">
+            <span class="demo-label">promise-all.paper</span>
+            <button type="button" class="copy demo-copy" data-copy="promise-all-source" aria-label="Copy promise-all.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Promise.all source code"><code id="promise-all-source"><span class="keyword">async function</span> <span class="function">double</span>(value: <span class="type">i32</span>, pause: <span class="type">bool</span>): <span class="type">i32</span> {
+    <span class="keyword">if</span> (pause) <span class="keyword">await</span> <span class="function">yieldNow</span>();
+    <span class="keyword">return</span> value * <span class="number">2</span>;
+}
+
+<span class="keyword">async function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">const</span> first = <span class="function">double</span>(<span class="number">21</span>, <span class="keyword">true</span>);
+    <span class="keyword">const</span> second = <span class="function">double</span>(<span class="number">7</span>, <span class="keyword">false</span>);
+    <span class="keyword">const</span> results = <span class="keyword">await</span> Promise.all([<span class="keyword">move</span> first, <span class="keyword">move</span> second]);
+    <span class="function">print</span>(results[<span class="number">0</span>]);
+    <span class="function">print</span>(results[<span class="number">1</span>]);
+}
+</code></pre>
+        </div>
+      </article>
 
       <article class="example-row">
         <div class="example-details">
