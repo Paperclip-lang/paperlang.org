@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Runnable Paper examples for generics, Promise.all, checked exceptions, HTTP, and JSON.">
+  <meta name="description" content="Runnable Paper examples for Unicode strings, generics, Promise.all, checked exceptions, HTTP, and JSON.">
   <meta name="theme-color" content="#f8f6f0">
   <title>Examples — Paper</title>
   <link rel="icon" type="image/png" href="assets/paper.png">
@@ -32,8 +32,29 @@
     <div class="content-section wrap">
       <div class="section-intro">
         <h1 id="examples-title">Examples</h1>
-        <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.10.0.</p>
+        <p>Copy a program into the named <code>.paper</code> file and run it with Paper 0.14.0.</p>
       </div>
+
+      <article class="example-row">
+        <div class="example-details">
+          <h2>Work with Unicode strings</h2>
+          <p>Length and slice offsets count UTF-16 code units. Use <code>byteLength</code> for the UTF-8 byte count. This example prints <samp>3</samp>, <samp>5</samp>, and <samp>true</samp>.</p>
+          <pre class="example-command"><code>paper run unicode.paper</code></pre>
+        </div>
+        <div class="demo example-code">
+          <div class="demo-header">
+            <span class="demo-label">unicode.paper</span>
+            <button type="button" class="copy demo-copy" data-copy="unicode-source" aria-label="Copy unicode.paper" hidden><span class="copy-icon" aria-hidden="true"></span><span class="copy-label">Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Unicode string source code"><code id="unicode-source"><span class="keyword">function</span> <span class="function">main</span>(): <span class="type">void</span> {
+    <span class="keyword">const</span> text = <span class="string">"A🙂"</span>;
+    <span class="function">print</span>(text.length);
+    <span class="function">print</span>(text.byteLength);
+    <span class="function">print</span>(text[<span class="number">1</span>:<span class="number">3</span>] == <span class="string">"🙂"</span>);
+}
+</code></pre>
+        </div>
+      </article>
 
       <article class="example-row">
         <div class="example-details">
